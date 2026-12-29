@@ -1,4 +1,9 @@
-export const abbreviations = {
+export interface TimezoneAbbreviation {
+  readonly default: string
+  readonly dst?: string
+}
+
+export const abbreviations: Readonly<Record<string, TimezoneAbbreviation | undefined>> = {
   'Australia/Adelaide': {
     dst: 'acdt',
     default: 'acst'

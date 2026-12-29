@@ -20,11 +20,28 @@ import { Timezones } from '@akiflow/timezones'
 // const { Timezones } = require('@akiflow/timezones')
 
 // initialize time zones
-Timezones.instance.init()
+Timezones.init()
 
 // get list of time zones 
 Timezones.instance.getTimezones()
 ```
+
+### Abbreviations only
+
+Import the table directly to look up an IANA time zone without loading
+`Timezones`, Luxon or `@vvo/tzdb`.
+
+```js
+import { abbreviations } from '@akiflow/timezones/abbreviations'
+// CommonJS: const { abbreviations } = require('@akiflow/timezones/abbreviations')
+
+abbreviations['Europe/Berlin'] // { default: 'cet', dst: 'cest' }
+abbreviations['Asia/Bangkok'] // { default: 'ict' }
+```
+
+Each entry has a `default` abbreviation and an optional `dst` abbreviation
+for daylight saving time. Values are lowercase. An unknown zone returns
+`undefined`. The table does not calculate whether a date is in daylight saving time.
 
 ### Requirements
 - [luxon](https://github.com/moment/luxon/) >= 2.4.0

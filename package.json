@@ -5,6 +5,31 @@
   "main": "dist/cjs/index.js",
   "module": "dist/esm/index.js",
   "types": "dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "node": "./dist/cjs/index.js",
+      "require": "./dist/cjs/index.js",
+      "default": "./dist/esm/index.js"
+    },
+    "./abbreviations": {
+      "types": "./dist/esm/data/abbreviations.d.ts",
+      "node": "./dist/cjs/data/abbreviations.js",
+      "require": "./dist/cjs/data/abbreviations.js",
+      "default": "./dist/esm/data/abbreviations.js"
+    },
+    "./package.json": "./package.json",
+    "./dist/esm": "./dist/esm/index.js",
+    "./dist/cjs": "./dist/cjs/index.js",
+    "./dist/*.js": "./dist/*.js",
+    "./dist/*.d.ts": "./dist/*.d.ts",
+    "./dist/*": "./dist/*.js"
+  },
+  "typesVersions": {
+    "*": {
+      "abbreviations": ["dist/esm/data/abbreviations.d.ts"]
+    }
+  },
   "files": [
     "/dist"
   ],
@@ -25,6 +50,7 @@
   "license": "MIT",
   "private": false,
   "scripts": {
+    "test": "node test/abbreviations.mjs",
     "tsc": "tsc -p tsconfig.json && tsc -p tsconfig-cjs.json",
     "prepare": "npm run tsc"
   },
